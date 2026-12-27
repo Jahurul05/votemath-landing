@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ভোটমাঠ — পুরো প্রচারণা এক অ্যাপে</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="hero.css" />
+    <style>
+      :root {
+        --x-font: "Hind Siliguri", "Noto Sans Bengali", "Nirmala UI", "Vrinda", system-ui, sans-serif;
+        --x-glass: rgba(255, 255, 255, 0.08);
+        --x-glass-under: rgba(28, 42, 62, 0.46);
+        --x-line: rgba(255, 255, 255, 0.3);
+        --x-line-soft: rgba(255, 255, 255, 0.18);
+        --x-dim: #fff;
+        --x-tint: rgba(22, 34, 52, 0.46);
+        --x-tint-strong: rgba(22, 34, 52, 0.62);
+        --x-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+        --x-body: 18px;
+        --x-small: 16px;
+        --x-card-title: 24px;
+        --x-h2: 34px;
+      }
+      @media (min-width: 768px) {
+        :root { --x-body: 20px; --x-small: 17px; --x-card-title: 27px; --x-h2: 44px; }
+      }
+      body {
+        background: #5a6f8a;
+        color: #fff;
+        font-family: var(--x-font);
+        font-size: var(--x-body);
+        font-weight: 500;
+        line-height: 1.6;
+        text-shadow: var(--x-shadow);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+      }
+      body p, body li, body small, body span, body a, body th, body td, body button { font-family: var(--x-font); }
+      .page { padding-block: 0 0; gap: 0; }
+      .x-bleed { width: 100vw; margin-left: calc(50% - 50vw); position: relative; }
+      a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 8px; }
+
+      /* sky */
+      .x-sky { position: fixed; inset: 0; z-index: -3; background: linear-gradient(180deg, #5a6f8a 0%, #61758e 45%, #64788f 75%, #5a6e86 100%); overflow: hidden; }
+      .x-sky::before { content: ""; position: absolute; inset: -10%; filter: blur(46px);
+        background:
+          radial-gradient(9vmax 9vmax at 16% 26%, rgba(236, 196, 160, 0.55), transparent 70%),
+          radial-gradient(6vmax 6vmax at 27% 38%, rgba(222, 160, 112, 0.42), transparent 70%),
+          radial-gradient(12vmax 10vmax at 58% 12%, rgba(240, 222, 200, 0.45), transparent 70%),
+          radial-gradient(10vmax 10vmax at 82% 62%, rgba(242, 214, 186, 0.4), transparent 70%),
+          radial-gradient(8vmax 8vmax at 44% 82%, rgba(226, 180, 140, 0.35), transparent 70%),
+          radial-gradient(26vmax 22vmax at 96% 98%, rgba(70, 86, 70, 0.45), transparent 70%),
+          radial-gradient(30vmax 26vmax at 0% 100%, rgba(80, 98, 122, 0.35), transparent 70%);
+        animation: x-drift 40s var(--ease-out) infinite alternate; }
+      .x-sky::after { content: ""; position: absolute; inset: 0; background: rgba(36, 52, 74, 0.12); }
+      @keyframes x-drift { to { transform: translate3d(2%, -2%, 0) scale(1.05); } }
+      .x-clouds { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; transition: opacity 0.3s linear; }
+
+      /* first view */
+      .x-hero { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 88px 20px 120px; }
+      .x-top { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; z-index: 5; }
+      .x-brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding-right: 6px; font-size: var(--x-small); font-weight: 600; text-decoration: none; letter-spacing: 0.01em; }
+      .x-brand svg { width: 26px; height: 26px; }
+      .x-pills { display: flex; gap: 8px; }
+      .x-pill { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; min-width: 48px; padding: 0 20px; border-radius: var(--r-pill); border: 1px solid var(--x-line); background: var(--x-tint); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: #fff; font: 600 var(--x-small)/1.2 var(--x-font); text-decoration: none; cursor: pointer; text-shadow: var(--x-shadow); transition: background var(--dur-quick) var(--ease-out); position: relative; }
+      .x-pill::after { content: ""; position: absolute; inset: -4px; }
+      .x-pill:hover { background: var(--x-tint-strong); }
+      .x-pill--icon { padding: 0; }
+      .x-pill svg { width: 18px; height: 18px; }
+      .x-center { text-align: center; display: grid; justify-items: center; gap: 14px; max-width: 560px; }
+      .x-icon { width: 100px; height: 100px; border-radius: 26px; display: block; }
+      .x-center h1 { font: 700 clamp(64px, 4.2vw + 28px, 88px)/1.15 var(--x-font); letter-spacing: 0.01em; margin-top: 4px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 2px 16px rgba(20, 32, 48, 0.25); }
+      .x-center p { font: 500 clamp(22px, 0.6vw + 19px, 26px)/1.6 var(--x-font); color: var(--x-dim); max-width: 26ch; }
+
+      /* glass */
+      .x-glass { background: linear-gradient(var(--x-glass), var(--x-glass)), var(--x-glass-under); border: 1px solid var(--x-line); border-radius: var(--r-l); backdrop-filter: blur(20px) saturate(1.1); -webkit-backdrop-filter: blur(20px) saturate(1.1); }
+
+      /* demo card */
+      .x-demo { position: absolute; right: 22px; bottom: 22px; width: 360px; padding: 22px; z-index: 4; display: grid; gap: 12px; }
+      .x-demo h2 { font: 700 var(--x-card-title)/1.3 var(--x-font); }
+      .x-demo p { font-size: var(--x-body); color: var(--x-dim); }
+      .x-demo p b { color: #fff; font-weight: 700; white-space: nowrap; }
+      .x-labels { display: flex; flex-wrap: wrap; gap: 6px 16px; padding-top: 12px; border-top: 1px solid var(--x-line-soft); }
+      .x-labels span { font-size: var(--x-small); color: var(--x-dim); }
+      .x-labels span::before { content: "•"; margin-right: 6px; opacity: 0.8; }
+      .x-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+      /* sidebar */
+      .x-side { position: fixed; left: 22px; bottom: 22px; width: 320px; max-height: calc(100vh - 110px); overflow: auto; z-index: 20; font-size: var(--x-small); padding: 10px; border-radius: var(--r-l); background: linear-gradient(rgba(255,255,255,0.06), rgba(255,255,255,0.06)), rgba(28, 42, 62, 0.4); border: 1px solid var(--x-line-soft); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); scrollbar-width: none; transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out); }
+      .x-side::-webkit-scrollbar { display: none; }
+      .x-side.is-hidden { opacity: 0; transform: translateX(-12px); pointer-events: none; }
+      .x-side__grip, .x-side__close { display: none; }
+      .x-group + .x-group { margin-top: 12px; }
+      .x-group__label { font-size: var(--x-small); color: #fff; font-weight: 700; letter-spacing: 0.02em; padding: 0 10px 4px; }
+      .x-side ul { list-style: none; margin: 0; padding: 0; }
+      .x-side a { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 10px; border-radius: 10px; text-decoration: none; color: #fff; font-weight: 500; line-height: 1.35; transition: background var(--dur-quick) var(--ease-out); }
+      .x-side a:hover, .x-side a.is-on { background: var(--x-tint); }
+      .x-side a svg { width: 18px; height: 18px; flex: none; opacity: 0.9; }
+      .x-side a em { margin-left: auto; padding-left: 8px; font-style: normal; font-size: 16px; color: #fff; opacity: 0.9; white-space: nowrap; }
+      .x-menu-btn, .x-scrim { display: none; }
+
+      /* content */
+      .x-content { padding: 48px 18px 24px; }
+      .x-wrap { max-width: 860px; margin: 0 auto; display: grid; gap: 112px; }
+      .x-sec { display: grid; gap: 26px; scroll-margin-top: 24px; }
+      .x-eyebrow { font-size: var(--x-small); letter-spacing: 0.02em; color: #fff; font-weight: 600; }
+      .x-sec h2 { font: 700 var(--x-h2)/1.3 var(--x-font); margin-top: 6px; }
+      .x-sec h3 { font: 700 var(--x-card-title)/1.35 var(--x-font); }
+      .x-sub { font-size: var(--x-body); color: var(--x-dim); margin-top: 10px; }
+      .x-meta { font-size: var(--x-small); color: #fff; margin-top: 6px; }
+      .x-text { font-size: var(--x-body); color: var(--x-dim); }
+      .x-text strong { color: #fff; font-weight: 700; }
+      .x-fine { font-size: 16px; color: #fff; }
+      .x-panel { padding: 26px; }
+      .x-list { list-style: none; margin: 0; padding: 0; }
+      .x-list li { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; padding: 18px 24px; font-size: var(--x-body); }
+      .x-list small { display: block; font-size: var(--x-small); font-weight: 500; color: #fff; opacity: 0.92; margin-top: 4px; line-height: 1.6; }
+      .x-list li + li { border-top: 1px solid var(--x-line-soft); }
+      .x-bullets { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; font-size: var(--x-body); color: var(--x-dim); }
+      .x-tag { flex: none; font-size: 16px; font-weight: 600; line-height: 1.2; padding: 7px 14px; border-radius: var(--r-pill); border: 1px solid var(--x-line); background: var(--x-tint); color: #fff; white-space: nowrap; }
+      .x-tag--solid { background: rgba(255, 255, 255, 0.94); color: #22324a; text-shadow: none; border-color: transparent; font-weight: 700; }
+      .x-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+      .x-grid > div { padding: 22px 24px; display: grid; gap: 8px; align-content: start; scroll-margin-top: 24px; }
+      .x-grid p { font-size: var(--x-body); color: var(--x-dim); }
+      .x-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+      .x-steps li { display: grid; grid-template-columns: 52px 1fr; gap: 16px; align-items: start; padding: 22px 24px; }
+      .x-steps b { font: 700 40px/1 var(--x-font); color: #fff; }
+      .x-steps p { font-size: var(--x-body); color: var(--x-dim); margin-top: 4px; }
+      .x-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: var(--r-pill); border: 1px solid var(--x-line); background: var(--x-tint); color: #fff; font: 600 var(--x-small)/1.2 var(--x-font); text-decoration: none; text-shadow: var(--x-shadow); transition: background var(--dur-quick) var(--ease-out); }
+      .x-btn:hover { background: var(--x-tint-strong); }
+      .x-btn--solid { background: rgba(255, 255, 255, 0.94); color: #22324a; text-shadow: none; border-color: transparent; font-weight: 700; }
+      .x-btn--solid:hover { background: #fff; }
+      .x-btn svg { width: 18px; height: 18px; }
+
+      /* packages */
+      .x-packs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .x-pack { padding: 26px; display: grid; gap: 10px; align-content: start; }
+      .x-pack h3 .x-fine { font-weight: 500; }
+      .x-pack__fig { font: 700 clamp(36px, 1.6vw + 28px, 46px)/1.2 var(--x-font); margin: 4px 0 10px; }
+      .x-pack__fig small { display: block; font-size: var(--x-small); font-weight: 500; color: #fff; }
+      .x-pack .x-btn { justify-self: start; }
+      .x-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .x-table-wrap h3 { padding: 22px 24px 8px; position: sticky; left: 0; }
+      .x-table { width: 100%; border-collapse: collapse; font-size: 18px; }
+      .x-table th, .x-table td { padding: 16px 24px; text-align: left; vertical-align: top; line-height: 1.5; }
+      .x-table thead th { font-size: 16px; font-weight: 700; color: #fff; border-bottom: 1px solid var(--x-line); }
+      .x-table tbody th { font-weight: 500; color: var(--x-dim); min-width: 220px; }
+      .x-table td { text-align: right; white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
+      .x-table thead th:not(:first-child) { text-align: right; }
+      .x-table tbody tr + tr { border-top: 1px solid var(--x-line-soft); }
+      .x-table tr.is-sub th, .x-table tr.is-sub td { color: #fff; font-weight: 700; background: rgba(22, 34, 52, 0.24); }
+      .x-table tr.is-total th, .x-table tr.is-total td { color: #fff; font-weight: 700; font-size: 20px; background: var(--x-tint); border-top: 1px solid var(--x-line); }
+      .x-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .x-two > div { padding: 24px 26px; display: grid; gap: 12px; align-content: start; }
+      .x-limit p { font-size: var(--x-body); color: var(--x-dim); }
+      .x-limit p b { color: #fff; font-weight: 700; }
+
+      .x-foot { padding: 48px 20px 36px; text-align: center; font-size: 16px; color: #fff; }
+
+      @media (min-width: 1100px) {
+        .x-hero { padding-left: 362px; }
+        .x-content { padding-left: 362px; padding-right: 40px; }
+        .x-wrap { margin: 0 auto; }
+      }
+      @media (min-width: 1400px) {
+        .x-hero { padding-bottom: 300px; }
+      }
+      @media (max-width: 1099px) {
+        .x-side { left: 0; right: 0; bottom: 0; width: auto; max-height: 82vh; padding: 10px 18px 28px; border-radius: var(--r-l) var(--r-l) 0 0; background: linear-gradient(rgba(255,255,255,0.1), rgba(255,255,255,0.1)), rgba(40, 56, 80, 0.86); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); border: 1px solid var(--x-line); border-bottom: 0; transform: translateY(105%); opacity: 1; font-size: 18px; z-index: 40; }
+        .x-side { visibility: hidden; transition: transform 0.3s var(--ease-out), visibility 0s linear 0.3s; }
+        .x-side.is-open { transform: none; visibility: visible; transition: transform 0.3s var(--ease-out), visibility 0s; }
+        .x-side.is-hidden { transform: translateY(105%); opacity: 1; }
+        .x-side a { min-height: 50px; }
+        .x-side__grip { display: block; width: 40px; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.6); margin: 2px auto 10px; }
+        .x-side__close { display: flex; justify-content: flex-end; }
+        .x-menu-btn { display: inline-flex; position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 30; padding: 0 24px; background: rgba(40, 56, 80, 0.72); }
+        .x-scrim { position: fixed; inset: 0; background: rgba(20, 30, 45, 0.45); z-index: 35; }
+        .x-scrim.is-open { display: block; }
+        .x-content { padding-bottom: 96px; }
+      }
+      @media (max-width: 1399px) {
+        .x-hero { place-items: start center; align-content: center; gap: 32px; padding-bottom: 100px; }
+        .x-demo { position: static; width: 100%; max-width: 440px; justify-self: center; }
+      }
+      @media (max-width: 640px) {
+        .x-wrap { gap: 80px; }
+        .x-packs, .x-two { grid-template-columns: 1fr; }
+        .x-list li { flex-direction: column; gap: 10px; padding: 18px 18px; }
+        .x-grid > div, .x-steps li { padding: 20px 18px; }
+        .x-steps li { grid-template-columns: 40px 1fr; gap: 12px; }
+        .x-panel, .x-pack, .x-two > div, .x-demo { padding: 20px 18px; }
+        .x-table { min-width: 560px; }
+        .x-table th, .x-table td { padding: 14px 16px; }
+        .x-table tbody th { min-width: 200px; }
+        .x-table-wrap h3 { padding: 18px 16px 6px; }
+        .x-top { padding: 14px 14px; }
+        .x-brand span { font-size: 16px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .x-sky::before { animation: none; }
+        .x-side { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-list" viewBox="0 0 16 16"><path d="M5 4h8M5 8h8M5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+        <symbol id="i-phone" viewBox="0 0 16 16"><rect x="4" y="1.5" width="8" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 12h2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+        <symbol id="i-doc" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z M9 1.5v3h3 M6 8.5h4M6 11h4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+        <symbol id="i-qr" viewBox="0 0 16 16"><path d="M2 2h4v4H2zM10 2h4v4h-4zM2 10h4v4H2zM10 10h2v2h-2zM12 12h2v2h-2z" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+        <symbol id="i-coin" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 4.5v7M6 6.2c0-1 4-1 4 .3s-4 1.4-4 2.8 4 1.3 4 .2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></symbol>
+        <symbol id="i-page" viewBox="0 0 16 16"><rect x="2" y="2.5" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2 6h12" stroke="currentColor" stroke-width="1.3"/></symbol>
+        <symbol id="i-video" viewBox="0 0 16 16"><rect x="1.5" y="3.5" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 7l4-2.5v7l-4-2.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+        <symbol id="i-boost" viewBox="0 0 16 16"><path d="M2 12l4-4 3 3 5-6M10 5h4v4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-box" viewBox="0 0 16 16"><path d="M2 5l6-3 6 3v6l-6 3-6-3zM2 5l6 3 6-3M8 8v6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 16 16"><path d="M8 1.5l5.5 2v4.5c0 3.2-2.4 5.6-5.5 6.5C4.9 13.6 2.5 11.2 2.5 8V3.5z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+        <symbol id="i-ask" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M6.3 6.3a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1M8 11.2h.01" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+        <symbol id="i-chat" viewBox="0 0 16 16"><path d="M2.5 13.5l1-3A5.5 5.5 0 1 1 6 13z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 5h11M2.5 8h11M2.5 11h11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+        <symbol id="i-call" viewBox="0 0 16 16"><path d="M3 2.5h2.5l1.2 3-1.5 1a7 7 0 0 0 3.3 3.3l1-1.5 3 1.2V13a1 1 0 0 1-1 1A11 11 0 0 1 2 3.5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+      </defs>
+    </svg>
+    <div class="x-sky" aria-hidden="true"></div>
+    <canvas class="x-clouds" id="clouds" aria-hidden="true"></canvas>
+
+    <div class="page" id="top">
+      <header class="x-hero x-bleed">
+        <div class="x-top">
+          <a class="x-brand" href="#top" aria-label="Sikdar Digital">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#fff"><circle cx="5" cy="12" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="9" cy="15" r="1.6"/><circle cx="13" cy="6" r="1.6"/><circle cx="13" cy="12" r="1.6"/><circle cx="13" cy="18" r="1.6"/><circle cx="17" cy="9" r="1.6"/><circle cx="17" cy="15" r="1.6"/><circle cx="21" cy="12" r="1.6"/></g></svg>
+            <span>Sikdar Digital</span>
+          </a>
+          <div class="x-pills">
+            <button class="x-pill x-pill--icon" type="button" id="menu-toggle" aria-label="মেনু" aria-controls="side" aria-expanded="false"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+            <a class="x-pill" href="https://wa.me/8801601149649?text=%E0%A6%AD%E0%A7%8B%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%A0%20%E0%A6%A1%E0%A7%87%E0%A6%AE%E0%A7%8B%20%E0%A6%A6%E0%A7%87%E0%A6%96%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener">যোগাযোগ</a>
+          </div>
+        </div>
+
+        <div class="x-center">
+          <canvas class="x-icon" id="logo" width="100" height="100" role="img" aria-label="ভোটমাঠ লোগো: ভো"></canvas>
+          <h1>ভোটমাঠ</h1>
+          <p>ইউনিয়ন পরিষদ নির্বাচনের প্রার্থীদের জন্য — পুরো প্রচারণা এক অ্যাপে</p>
+        </div>
+
+        <aside class="x-demo x-glass" aria-label="ফ্রি ডেমো">
+          <h2>ফ্রি ডেমো</h2>
+          <p>ফ্রি ডেমো দেখতে কল বা হোয়াটসঅ্যাপ করুন: <b>01601149649</b></p>
+          <div class="x-row">
+            <a class="x-btn x-btn--solid" href="tel:+8801601149649"><svg aria-hidden="true"><use href="#i-call"/></svg>কল করুন</a>
+            <a class="x-btn" href="https://wa.me/8801601149649?text=%E0%A6%AD%E0%A7%8B%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%A0%20%E0%A6%A1%E0%A7%87%E0%A6%AE%E0%A7%8B%20%E0%A6%A6%E0%A7%87%E0%A6%96%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener">হোয়াটসঅ্যাপ</a>
+          </div>
+          <div class="x-labels"><span>৬টি ফিচার</span><span>অনলাইন সেবা</span><span>মাদারীপুর</span><span>প্যাকেজ ৳১.৭ লাখ থেকে</span></div>
+        </aside>
+      </header>
+
+      <nav class="x-side" id="side" aria-label="পেজের অংশ">
+        <span class="x-side__grip" aria-hidden="true"></span>
+        <div class="x-side__close"><button class="x-pill" type="button" id="menu-close">বন্ধ করুন</button></div>
+        <div class="x-group">
+          <p class="x-group__label">ভোটমাঠ</p>
+          <ul>
+            <li><a href="#f-voters"><svg aria-hidden="true"><use href="#i-list"/></svg>ভোটার তালিকা<em>ইসি তালিকা</em></a></li>
+            <li><a href="#f-worker"><svg aria-hidden="true"><use href="#i-phone"/></svg>কর্মী অ্যাপ<em>অফলাইন</em></a></li>
+            <li><a href="#f-slip"><svg aria-hidden="true"><use href="#i-doc"/></svg>ভোটার স্লিপ<em>PDF</em></a></li>
+            <li><a href="#f-qr"><svg aria-hidden="true"><use href="#i-qr"/></svg>QR পেজ<em>প্রার্থী</em></a></li>
+            <li><a href="#f-cost"><svg aria-hidden="true"><use href="#i-coin"/></svg>খরচের হিসাব<em>বুস্ট</em></a></li>
+          </ul>
+        </div>
+        <div class="x-group">
+          <p class="x-group__label">আমাদের সেবা</p>
+          <ul>
+            <li><a href="#s-page"><svg aria-hidden="true"><use href="#i-page"/></svg>পেজ ম্যানেজমেন্ট</a></li>
+            <li><a href="#s-post"><svg aria-hidden="true"><use href="#i-video"/></svg>পোস্ট ও ভিডিও</a></li>
+            <li><a href="#s-boost"><svg aria-hidden="true"><use href="#i-boost"/></svg>ফেসবুক বুস্ট</a></li>
+            <li><a href="#packages"><svg aria-hidden="true"><use href="#i-box"/></svg>প্যাকেজ<em>৳১.৭ লাখ থেকে</em></a></li>
+          </ul>
+        </div>
+        <div class="x-group">
+          <p class="x-group__label">অন্যান্য</p>
+          <ul>
+            <li><a href="#rules"><svg aria-hidden="true"><use href="#i-shield"/></svg>আচরণবিধি</a></li>
+            <li><a href="#faq"><svg aria-hidden="true"><use href="#i-ask"/></svg>প্রশ্নোত্তর</a></li>
+            <li><a href="#contact"><svg aria-hidden="true"><use href="#i-chat"/></svg>যোগাযোগ</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="x-scrim" id="scrim"></div>
+      <button class="x-pill x-menu-btn" type="button" id="menu-open" aria-controls="side" aria-expanded="false"><svg aria-hidden="true"><use href="#i-menu"/></svg>মেনু</button>
+
+      <main class="x-content x-bleed">
+        <div class="x-wrap">
+          <section class="x-sec" id="problem">
+            <div>
+              <p class="x-eyebrow">ইউনিয়ন পরিষদ নির্বাচন · সমস্যা</p>
+              <h2>খাতা-কলমের প্রচারণায় সময় আর হিসাব দুটোই হারায়।</h2>
+              <p class="x-sub">ভোটার তালিকা, কর্মী, স্লিপ, প্রার্থীর পেজ আর খরচ — সব এক জায়গায় চালান।</p>
+              <p class="x-meta">চেয়ারম্যান · মেম্বার · সংরক্ষিত মহিলা মেম্বার প্রার্থীদের জন্য</p>
+            </div>
+            <ul class="x-list x-glass">
+              <li>খাতা-কলমে ভোটার খুঁজতে ঘণ্টার পর ঘণ্টা লাগে।</li>
+              <li>কোন কর্মী কোথায় কী করলেন, তার হিসাব থাকে না।</li>
+              <li>স্লিপ ছাপাতে দেরি হয়।</li>
+              <li>খরচের হিসাব হারিয়ে যায়।</li>
+            </ul>
+          </section>
+
+          <section class="x-sec" id="rules">
+            <div>
+              <p class="x-eyebrow">ইউনিয়ন পরিষদ (নির্বাচন আচরণ) বিধিমালা, ২০২৬</p>
+              <h2>নতুন আচরণবিধিতে প্রচারণা বদলে গেছে</h2>
+            </div>
+            <ul class="x-list x-glass">
+              <li><span>পোস্টার সম্পূর্ণ নিষিদ্ধ <small>স্থানীয় নির্বাচনের ইতিহাসে এই প্রথম</small></span><span class="x-tag x-tag--solid">নিষিদ্ধ</span></li>
+              <li><span>ব্যানার, লিফলেট, হ্যান্ডবিল, ফেস্টুন শুধু সাদা-কালো <small>ব্যানার সর্বোচ্চ ১০×৪ ফুট, লিফলেট A4, ফেস্টুন ১৮×২৪ ইঞ্চি; ওয়ার্ডে একটি বিলবোর্ড</small></span></li>
+              <li><span>দেয়াল, গাছ, খুঁটি বা গাড়িতে প্রচারসামগ্রী লাগানো যাবে না <small>মাইক দুপুর ১২টা থেকে সন্ধ্যা পর্যন্ত, ৬০ ডেসিবেল</small></span></li>
+              <li><span>সামাজিক যোগাযোগমাধ্যমে প্রচারণা বৈধ <small>তবে আগে রিটার্নিং অফিসারকে প্ল্যাটফর্মের নাম, অ্যাকাউন্ট আইডি ও ইমেইল জমা দিতে হবে</small></span><span class="x-tag">আগে জমা দিন</span></li>
+              <li><span>খরচের সীমা <small>চেয়ারম্যান ১০ লাখ টাকা, মেম্বার ২ লাখ টাকা, সোশ্যাল মিডিয়ার খরচসহ</small></span></li>
+              <li><span>ভোটারের এনআইডি বা বিকাশ/নগদ নম্বর সংগ্রহ নিষিদ্ধ; এআই দিয়ে ভুয়া বা বিভ্রান্তিকর কনটেন্ট নিষিদ্ধ <small>লঙ্ঘনে ৬ মাস জেল, ১০,০০০ টাকা জরিমানা বা প্রার্থিতা বাতিল</small></span><span class="x-tag x-tag--solid">নিষিদ্ধ</span></li>
+            </ul>
+            <p class="x-text"><strong>তাই এবার ভোটারের কাছে পৌঁছানোর সবচেয়ে বড় পথ অনলাইন — নিয়ম মেনে, হিসাব রেখে।</strong> ভোটমাঠ আর আমাদের ডিজিটাল টিম ঠিক এই কাজটাই করে।</p>
+            <p class="x-fine">সূত্র: নির্বাচন কমিশন; bdnews24 (২২ ডিসেম্বর ২০২৬)।</p>
+          </section>
+
+          <section class="x-sec" id="features">
+            <div>
+              <p class="x-eyebrow">ছয়টি সুবিধা</p>
+              <h2>প্রচারণার প্রতিটি কাজ এক অ্যাপে।</h2>
+            </div>
+            <div class="x-grid">
+              <div class="x-glass" id="f-voters"><h3>ভোটার তালিকা</h3><p>ইসির তালিকা থেকে ওয়ার্ড ও গ্রামভিত্তিক খোঁজ।</p></div>
+              <div class="x-glass" id="f-worker"><h3>কর্মী অ্যাপ</h3><p>মহল্লায় ঘুরে তথ্য তোলা, ইন্টারনেট ছাড়াও (এনআইডি বা মোবাইল ব্যাংকিং নম্বর নেয় না)।</p></div>
+              <div class="x-glass"><h3>অনলাইনে স্লিপ খোঁজা</h3><p>ভোটার নিজেই নম্বর দিয়ে স্লিপ পান।</p></div>
+              <div class="x-glass" id="f-slip"><h3>ভোটার স্লিপ</h3><p>প্রার্থীর ছবি ও প্রতীকসহ প্রিন্ট বা PDF।</p></div>
+              <div class="x-glass" id="f-qr"><h3>QR ও প্রার্থীর পেজ</h3><p>স্ক্যান করলেই প্রার্থীর পরিচিতি আর প্রতিশ্রুতি।</p></div>
+              <div class="x-glass" id="f-cost"><h3>খরচের হিসাব</h3><p>লেনদেন আর বুস্টের সম্পূর্ণ হিসাব।</p></div>
+            </div>
+          </section>
+
+          <section class="x-sec" id="start">
+            <div>
+              <p class="x-eyebrow">কীভাবে শুরু করবেন</p>
+              <h2>চার ধাপে প্রচারণা চালু।</h2>
+            </div>
+            <ol class="x-steps">
+              <li class="x-glass"><b>১</b><div><h3>কল বা হোয়াটসঅ্যাপে যোগাযোগ</h3><p>01601149649 নম্বরে কল বা হোয়াটসঅ্যাপ করুন।</p></div></li>
+              <li class="x-glass"><b>২</b><div><h3>ফ্রি ডেমো দেখুন</h3><p>অ্যাপ কীভাবে কাজ করে, নিজে দেখে নিন।</p></div></li>
+              <li class="x-glass"><b>৩</b><div><h3>সেটআপ</h3><p>আপনার ইউনিয়ন ও ওয়ার্ডের তথ্য দিয়ে অ্যাপ সাজানো হবে।</p></div></li>
+              <li class="x-glass"><b>৪</b><div><h3>প্রচারণা শুরু</h3><p>কর্মীদের অ্যাপে যুক্ত করে মাঠে নামুন।</p></div></li>
+            </ol>
+          </section>
+
+          <section class="x-sec" id="who">
+            <div>
+              <p class="x-eyebrow">কাদের জন্য</p>
+              <h2>ইউনিয়ন পরিষদের সব পদের প্রার্থী ও তাদের টিম।</h2>
+            </div>
+            <ul class="x-list x-glass">
+              <li>চেয়ারম্যান প্রার্থী</li>
+              <li>সাধারণ মেম্বার প্রার্থী</li>
+              <li>সংরক্ষিত মহিলা মেম্বার প্রার্থী</li>
+              <li>প্রার্থীর প্রচারণা টিম</li>
+            </ul>
+          </section>
+
+          <section class="x-sec" id="services">
+            <div>
+              <p class="x-eyebrow">আমাদের সেবা</p>
+              <h2>আমাদের অনলাইন প্রচারণা সেবা</h2>
+              <p class="x-sub">আমরা শুধু অনলাইনে কাজ করি — মাঠের প্রচারণা আপনার, অনলাইনের দায়িত্ব আমাদের।</p>
+            </div>
+            <div class="x-grid">
+              <div class="x-glass" id="s-page"><h3>পেজ ম্যানেজমেন্ট</h3><p>ফেসবুক পেজ খোলা ও ম্যানেজমেন্ট</p></div>
+              <div class="x-glass" id="s-post"><h3>পোস্ট ও ভিডিও</h3><p>প্রতিদিন পোস্ট, ফটোকার্ড ও প্রচারণা ভিডিও</p></div>
+              <div class="x-glass" id="s-boost"><h3>ফেসবুক বুস্ট</h3><p>ফেসবুক বুস্ট পরিচালনা ও খরচের হিসাব</p></div>
+              <div class="x-glass"><h3>রিটার্নিং অফিসারের কাগজ</h3><p>রিটার্নিং অফিসারের কাছে সোশ্যাল মিডিয়া আইডি জমার কাগজ তৈরিতে সহায়তা</p></div>
+            </div>
+          </section>
+
+          <section class="x-sec" id="packages">
+            <div>
+              <p class="x-eyebrow">মার্কেটিং প্যাকেজ</p>
+              <h2>দুই পদের জন্য দুই প্যাকেজ, অ্যাপসহ।</h2>
+            </div>
+            <div class="x-packs">
+              <div class="x-pack x-glass">
+                <h3>চেয়ারম্যান</h3>
+                <p class="x-pack__fig"><small>সর্বমোট</small>৳২,৮০,০০০</p>
+                <a class="x-btn x-btn--solid" href="https://wa.me/8801601149649?text=%E0%A6%9A%E0%A7%87%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%E0%A6%AE%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%95%E0%A7%87%E0%A6%9C%20%28%E0%A7%B3%E0%A7%A8%2C%E0%A7%AE%E0%A7%A6%2C%E0%A7%A6%E0%A7%A6%E0%A7%A6%29%20%E0%A6%A8%E0%A6%BF%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener">এই প্যাকেজ নিন</a>
+              </div>
+              <div class="x-pack x-glass">
+                <h3>মেম্বার <small class="x-fine">(সাধারণ বা সংরক্ষিত)</small></h3>
+                <p class="x-pack__fig"><small>সর্বমোট</small>৳১,৭০,০০০</p>
+                <a class="x-btn x-btn--solid" href="https://wa.me/8801601149649?text=%E0%A6%AE%E0%A7%87%E0%A6%AE%E0%A7%8D%E0%A6%AC%E0%A6%BE%E0%A6%B0%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%95%E0%A7%87%E0%A6%9C%20%28%E0%A7%B3%E0%A7%A7%2C%E0%A7%AD%E0%A7%A6%2C%E0%A7%A6%E0%A7%A6%E0%A7%A6%29%20%E0%A6%A8%E0%A6%BF%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener">এই প্যাকেজ নিন</a>
+              </div>
+            </div>
+
+            <div class="x-table-wrap x-glass">
+              <h3>খরচের ভাগ</h3>
+              <table class="x-table">
+                <thead><tr><th scope="col">খাত</th><th scope="col">চেয়ারম্যান</th><th scope="col">মেম্বার</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">ফেসবুক বিজ্ঞাপন (বুস্ট, ভ্যাটসহ)</th><td>৳১,৫০,০০০</td><td>৳৯০,০০০</td></tr>
+                  <tr><th scope="row">ভিডিও ও রিল তৈরি</th><td>৳৩৭,৫০০</td><td>৳২২,৫০০</td></tr>
+                  <tr><th scope="row">পোস্ট ডিজাইন</th><td>৳২০,০০০</td><td>৳১২,০০০</td></tr>
+                  <tr><th scope="row">পেজ ব্যবস্থাপনা ও কমেন্ট মডারেশন</th><td>৳২৫,০০০</td><td>৳১৫,০০০</td></tr>
+                  <tr><th scope="row">রিপোর্ট ও রিটার্নিং অফিসারের কাগজপত্র</th><td>৳৫,০০০</td><td>৳৩,০০০</td></tr>
+                  <tr><th scope="row">সংরক্ষিত (জরুরি)</th><td>৳১২,৫০০</td><td>৳৭,৫০০</td></tr>
+                  <tr class="is-sub"><th scope="row">মার্কেটিং মোট</th><td>৳২,৫০,০০০</td><td>৳১,৫০,০০০</td></tr>
+                  <tr><th scope="row">অ্যাপ (ভোটমাঠ)</th><td>৳৩০,০০০</td><td>৳২০,০০০</td></tr>
+                  <tr class="is-total"><th scope="row">সর্বমোট</th><td>৳২,৮০,০০০</td><td>৳১,৭০,০০০</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="x-table-wrap x-glass">
+              <h3>বিজ্ঞাপনের ধাপ</h3>
+              <table class="x-table">
+                <thead><tr><th scope="col">ধাপ</th><th scope="col">চেয়ারম্যান</th><th scope="col">মেম্বার</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">পরিচিতি (প্রতীক পাওয়ার পর প্রথম সপ্তাহ)</th><td>৳৩৭,৫০০</td><td>৳২২,৫০০</td></tr>
+                  <tr><th scope="row">প্রতিশ্রুতি ও কাজের গল্প</th><td>৳৫২,৫০০</td><td>৳৩১,৫০০</td></tr>
+                  <tr><th scope="row">শেষ সপ্তাহ, ভোটের দিন ও কেন্দ্র মনে করানো</th><td>৳৬০,০০০</td><td>৳৩৬,০০০</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="x-two">
+              <div class="x-glass x-limit">
+                <h3>ব্যয়সীমার সাথে মিল</h3>
+                <p><b>চেয়ারম্যান:</b> সীমা ৳১০,০০,০০০; এই প্যাকেজের পরেও অন্য খরচের জন্য ৳৭,২০,০০০ থাকে।</p>
+                <p><b>মেম্বার (সাধারণ বা সংরক্ষিত):</b> সীমা ৳২,০০,০০০; প্যাকেজের পরে ৳৩০,০০০ থাকে, তাই অন্য খরচের হিসাব আগে থেকে মিলিয়ে নিন।</p>
+              </div>
+              <div class="x-glass">
+                <h3>নিয়ম মেনে কাজ</h3>
+                <ul class="x-bullets">
+                  <li>প্রতীক পাওয়ার পরেই প্রচার শুরু</li>
+                  <li>রিটার্নিং কর্মকর্তার কাছে পেজের তথ্য জমা</li>
+                  <li>সব খরচ নির্বাচনী এজেন্টের মাধ্যমে</li>
+                  <li>সব রসিদ সংরক্ষণ</li>
+                  <li>প্রতিটি বিজ্ঞাপনে Meta-র "Paid for by" ঘোষণা</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section class="x-sec" id="faq">
+            <div>
+              <p class="x-eyebrow">সাধারণ প্রশ্ন</p>
+              <h2>যা প্রায়ই জানতে চান।</h2>
+            </div>
+            <div class="x-grid">
+              <div class="x-glass"><h3>স্মার্টফোন না থাকলে?</h3><p>কর্মীদের ফোনেই চলে, ভোটার স্লিপ PDF হিসেবে পাবেন।</p></div>
+              <div class="x-glass"><h3>ইন্টারনেট না থাকলে?</h3><p>কর্মী অ্যাপ অফলাইনে তথ্য তোলে, নেট পেলে সিঙ্ক হয়।</p></div>
+              <div class="x-glass"><h3>দাম কত?</h3><p>চেয়ারম্যান প্যাকেজ ৳২,৮০,০০০, মেম্বার প্যাকেজ ৳১,৭০,০০০ — বিস্তারিত উপরের প্যাকেজ অংশে।</p><a class="x-btn" href="#packages" style="justify-self:start">প্যাকেজ দেখুন</a></div>
+            </div>
+          </section>
+
+          <section class="x-sec" id="contact">
+            <div>
+              <p class="x-eyebrow">যোগাযোগ</p>
+              <h2>ফ্রি ডেমো দেখতে আজই কল করুন।</h2>
+              <p class="x-sub">Sikdar Digital Ad and Management (শিকদার ডিজিটাল অ্যাড অ্যান্ড ম্যানেজমেন্ট), মাদারীপুর।</p>
+            </div>
+            <div class="x-panel x-glass" style="display:grid;gap:14px">
+              <p class="x-eyebrow">ফোন ও হোয়াটসঅ্যাপ</p>
+              <p class="x-text"><strong>ফ্রি ডেমো দেখতে কল বা হোয়াটসঅ্যাপ করুন:</strong> 01601149649</p>
+              <div class="x-row">
+                <a class="x-btn x-btn--solid" href="tel:+8801601149649"><svg aria-hidden="true"><use href="#i-call"/></svg>কল করুন</a>
+                <a class="x-btn" href="https://wa.me/8801601149649?text=%E0%A6%AD%E0%A7%8B%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%A0%20%E0%A6%A1%E0%A7%87%E0%A6%AE%E0%A7%8B%20%E0%A6%A6%E0%A7%87%E0%A6%96%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener">হোয়াটসঅ্যাপ</a>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="x-foot x-bleed">
+        <p>© Sikdar Digital Ad and Management</p>
+      </footer>
+    </div>
+    <script src="site.js"></script>
+    <script>
+      (function () {
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+        /* value noise */
+        var P = new Uint8Array(512);
+        (function () {
+          var p = [], i, j, t, s = 1337;
+          for (i = 0; i < 256; i++) p[i] = i;
+          for (i = 255; i > 0; i--) { s = (s * 16807) % 2147483647; j = s % (i + 1); t = p[i]; p[i] = p[j]; p[j] = t; }
+          for (i = 0; i < 512; i++) P[i] = p[i & 255];
+        })();
+        function vn(x, y) {
+          var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+          xi &= 255; yi &= 255;
+          var a = P[P[xi] + yi] / 255, b = P[P[xi + 1] + yi] / 255, c = P[P[xi] + yi + 1] / 255, d = P[P[xi + 1] + yi + 1] / 255;
+          var u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+          return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+        }
+        function fbm(x, y) { return vn(x, y) * 0.6 + vn(x * 2.1 + 17, y * 2.1 + 9) * 0.28 + vn(x * 4.3 + 5, y * 4.3 + 31) * 0.12; }
+
+        /* clouds */
+        var cv = document.getElementById("clouds"), cx = cv.getContext("2d");
+        var W = 0, H = 0, S = 12, dpr = 1, start = performance.now(), raf = 0;
+        function size() {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          W = window.innerWidth; H = window.innerHeight;
+          S = W < 640 ? 10 : 12;
+          cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+          cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        function draw(now) {
+          var t = (now - start) / 1000, cols = Math.ceil(W / S) + 1, rows = Math.ceil(H / S) + 1, th = 0.6, i, j, v, r, pulse;
+          cx.clearRect(0, 0, W, H);
+          cx.fillStyle = "rgba(255,255,255,0.82)";
+          cx.beginPath();
+          for (j = 0; j < rows; j++) {
+            for (i = 0; i < cols; i++) {
+              v = fbm(i * 0.075 + t * 0.06, j * 0.11 + t * 0.012);
+              if (v < th) continue;
+              pulse = 0.82 + 0.18 * vn(i * 0.3 + t * 0.7, j * 0.3 - t * 0.5);
+              r = (S * 0.1 + Math.min(1, (v - th) / 0.22) * S * 0.28) * pulse;
+              cx.moveTo(i * S + r, j * S);
+              cx.arc(i * S, j * S, r, 0, 6.2832);
+            }
+          }
+          cx.fill();
+        }
+        function loop(now) { draw(now); raf = requestAnimationFrame(loop); }
+        function run() {
+          cancelAnimationFrame(raf);
+          if (reduce.matches || document.hidden) { draw(performance.now()); return; }
+          raf = requestAnimationFrame(loop);
+        }
+        function fade() { cv.style.opacity = Math.max(0.3, 1 - (window.scrollY / Math.max(1, H)) * 0.7).toFixed(2); }
+        size(); run(); fade();
+        window.addEventListener("resize", function () { size(); if (reduce.matches) draw(performance.now()); }, { passive: true });
+        window.addEventListener("scroll", fade, { passive: true });
+        document.addEventListener("visibilitychange", run);
+        if (reduce.addEventListener) reduce.addEventListener("change", run);
+
+        /* logo */
+        var lc = document.getElementById("logo"), lx = lc.getContext("2d"), mask = null, ldpr = Math.min(window.devicePixelRatio || 1, 2), lraf = 0;
+        lc.width = 100 * ldpr; lc.height = 100 * ldpr; lx.setTransform(ldpr, 0, 0, ldpr, 0, 0);
+        function buildMask() {
+          var m = document.createElement("canvas"); m.width = 100; m.height = 100;
+          var mx = m.getContext("2d");
+          mx.fillStyle = "#000"; mx.textAlign = "center"; mx.textBaseline = "middle";
+          mx.font = '600 58px "Hind Siliguri", "Noto Sans Bengali", sans-serif';
+          mx.fillText("ভো", 50, 56);
+          mask = mx.getImageData(0, 0, 100, 100).data;
+        }
+        function inRound(x, y) {
+          var r = 24, cxp = Math.min(Math.max(x, r), 100 - r), cyp = Math.min(Math.max(y, r), 100 - r);
+          return (x - cxp) * (x - cxp) + (y - cyp) * (y - cyp) <= (r - 2) * (r - 2);
+        }
+        function drawLogo(now) {
+          var t = now / 1000, g = 4.2, x, y, a, p;
+          lx.clearRect(0, 0, 100, 100);
+          for (y = g / 2; y < 100; y += g) {
+            for (x = g / 2; x < 100; x += g) {
+              if (!inRound(x, y)) continue;
+              a = mask ? mask[(Math.round(y) * 100 + Math.round(x)) * 4 + 3] : 0;
+              p = 0.85 + 0.15 * vn(x * 0.12 + t * 0.8, y * 0.12 - t * 0.6);
+              if (a > 90) { lx.fillStyle = "rgba(255,255,255,0.98)"; lx.beginPath(); lx.arc(x, y, 1.75 * p, 0, 6.2832); lx.fill(); }
+              else { lx.fillStyle = "rgba(255,255,255,0.4)"; lx.beginPath(); lx.arc(x, y, 1.05 * p, 0, 6.2832); lx.fill(); }
+            }
+          }
+        }
+        function logoLoop(now) { drawLogo(now); lraf = requestAnimationFrame(logoLoop); }
+        function runLogo() {
+          cancelAnimationFrame(lraf);
+          if (reduce.matches || document.hidden) { drawLogo(performance.now()); return; }
+          lraf = requestAnimationFrame(logoLoop);
+        }
+        buildMask(); runLogo();
+        if (document.fonts && document.fonts.load) {
+          document.fonts.load('600 58px "Hind Siliguri"', "ভো").then(function () { buildMask(); drawLogo(performance.now()); });
+        }
+        document.addEventListener("visibilitychange", runLogo);
+        if (reduce.addEventListener) reduce.addEventListener("change", runLogo);
+
+        /* menu */
+        var side = document.getElementById("side"), scrim = document.getElementById("scrim");
+        var toggles = [document.getElementById("menu-toggle"), document.getElementById("menu-open")];
+        var wide = window.matchMedia("(min-width: 1100px)");
+        function setOpen(open) {
+          side.classList.toggle("is-open", open);
+          scrim.classList.toggle("is-open", open && !wide.matches);
+          if (wide.matches) side.classList.toggle("is-hidden", !open);
+          toggles.forEach(function (b) { b.setAttribute("aria-expanded", String(open)); });
+        }
+        function isOpen() { return wide.matches ? !side.classList.contains("is-hidden") : side.classList.contains("is-open"); }
+        toggles.forEach(function (b) { b.addEventListener("click", function () { setOpen(!isOpen()); }); });
+        document.getElementById("menu-close").addEventListener("click", function () { setOpen(false); });
+        scrim.addEventListener("click", function () { setOpen(false); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !wide.matches) setOpen(false); });
+        side.addEventListener("click", function (e) { if (e.target.closest("a") && !wide.matches) setOpen(false); });
+        function sync() { side.classList.remove("is-open", "is-hidden"); scrim.classList.remove("is-open"); toggles.forEach(function (b) { b.setAttribute("aria-expanded", String(wide.matches)); }); }
+        sync();
+        if (wide.addEventListener) wide.addEventListener("change", sync);
+
+        /* highlight the section in view */
+        var links = [].slice.call(side.querySelectorAll("a[href^='#']"));
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              if (!en.isIntersecting) return;
+              links.forEach(function (l) { l.classList.toggle("is-on", l.getAttribute("href") === "#" + en.target.id); });
+            });
+          }, { rootMargin: "-45% 0px -50% 0px" });
+          links.forEach(function (l) { var el = document.querySelector(l.getAttribute("href")); if (el) io.observe(el); });
+        }
+      })();
+    </script>
+  </body>
+</html>
